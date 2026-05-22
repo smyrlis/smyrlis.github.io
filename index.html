@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" data-i18n-meta="desc"
-          content="I'm Michalis Smyrlis — CTO at Sphynx and cybersecurity researcher. I architect secure software, lead engineering teams, and coordinate EU-funded research projects.">
-    <meta name="theme-color" content="#0b0d0c" data-theme-color-dark>
+          content="Michalis Smyrlis is the CTO at Sphynx and a cybersecurity researcher. He architects secure software, leads engineering teams, and coordinates EU-funded research projects.">
+    <meta name="theme-color" content="#0a0c10" data-theme-color-dark>
 
     <title data-i18n-meta="title">Michalis Smyrlis — CTO & Cybersecurity Researcher</title>
 
@@ -34,443 +34,553 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,14..144,400;1,14..144,500&display=swap">
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
-<body>
+<body id="top">
 
 <div class="grain" aria-hidden="true"></div>
 
+<!-- #HEADER -->
+<header class="site-header">
+    <a class="brand" href="#top">Michalis Smyrlis</a>
+
+    <nav class="site-nav" aria-label="Primary">
+        <a href="#about" data-nav-link data-key="about" data-i18n="nav.about">About</a>
+        <a href="#focus" data-nav-link data-key="focus" data-i18n="nav.focus">Focus</a>
+        <a href="#research" data-nav-link data-key="research" data-i18n="nav.research">Research</a>
+        <a href="#experience" data-nav-link data-key="experience" data-i18n="nav.experience">Experience</a>
+        <a href="#contact" data-nav-link data-key="contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="controls" role="group" aria-label="Site preferences">
+        <button class="ctrl-btn" data-theme-toggle type="button" aria-label="Switch theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+        <button class="ctrl-btn ctrl-lang" data-lang-toggle type="button" aria-label="Switch language">
+            <span class="ctrl-lang-label">EL</span>
+        </button>
+    </div>
+</header>
+
+
 <main>
 
-    <!-- #SIDEBAR -->
-    <aside class="sidebar" data-sidebar aria-label="Profile">
+    <!-- #HERO -->
+    <section class="hero">
+        <figure class="hero-portrait">
+            <img src="./assets/images/smyrlis.png" alt="Portrait of Michalis Smyrlis"
+                 width="120" height="120" loading="eager">
+        </figure>
 
-        <div class="sidebar-info">
+        <p class="hero-eyebrow" data-i18n="hero.eyebrow">Cybersecurity · Secure software</p>
 
-            <figure class="avatar-box">
-                <img src="./assets/images/smyrlis.png" alt="Portrait of Michalis Smyrlis"
-                     width="80" height="80" loading="eager">
-                <span class="avatar-dot" aria-hidden="true"></span>
-            </figure>
+        <h1 class="hero-title" data-i18n-html="hero.title">
+            Architecting <em>secure</em> software,<br>
+            from research to production.
+        </h1>
 
-            <div class="info-content">
-                <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="sidebar.status">Currently at Sphynx</span></p>
-                <h1 class="name">Michalis Smyrlis<span class="name-dot">.</span></h1>
-                <p class="title" data-i18n="sidebar.title">CTO @ Sphynx · Cybersecurity researcher</p>
-            </div>
+        <p class="hero-sub" data-i18n="hero.sub">
+            Michalis Smyrlis is the Chief Technology Officer at Sphynx and a cybersecurity
+            researcher. He architects secure software, leads engineering teams, and technically
+            coordinates EU-funded research projects.
+        </p>
 
-            <button class="info_more-btn" data-sidebar-btn type="button"
-                    aria-expanded="false" aria-controls="sidebar-more">
-                <span data-i18n="sidebar.btn">Contact</span>
-                <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
-            </button>
-
+        <div class="hero-cta">
+            <a href="./assets/cv/Michalis_Smyrlis_CV.pdf" download class="btn btn-primary">
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="btn.download">Download CV</span>
+            </a>
+            <a href="#experience" class="btn btn-ghost">
+                <span data-i18n="btn.explore">Explore experience</span>
+            </a>
         </div>
 
-        <div class="sidebar-info_more" id="sidebar-more">
-
-            <div class="separator" role="presentation"></div>
-
-            <ul class="contacts-list">
-
-                <li class="contact-item">
-                    <div class="icon-box" aria-hidden="true">
-                        <ion-icon name="briefcase-outline"></ion-icon>
-                    </div>
-                    <div class="contact-info">
-                        <p class="contact-title" data-i18n="contact.employment">Employment</p>
-                        <a href="https://www.sphynx.ch" target="_blank" rel="noopener"
-                           class="contact-link">Sphynx</a>
-                    </div>
-                </li>
-
-                <li class="contact-item">
-                    <div class="icon-box" aria-hidden="true">
-                        <ion-icon name="mail-outline"></ion-icon>
-                    </div>
-                    <div class="contact-info">
-                        <p class="contact-title" data-i18n="contact.work">Work</p>
-                        <a href="mailto:smyrlis@sphynx.ch" class="contact-link">smyrlis@sphynx.ch</a>
-                    </div>
-                </li>
-
-                <li class="contact-item">
-                    <div class="icon-box" aria-hidden="true">
-                        <ion-icon name="at-outline"></ion-icon>
-                    </div>
-                    <div class="contact-info">
-                        <p class="contact-title" data-i18n="contact.personal">Personal</p>
-                        <a href="mailto:smyrlis@outlook.com" class="contact-link">smyrlis@outlook.com</a>
-                    </div>
-                </li>
-
-            </ul>
-
-            <div class="separator" role="presentation"></div>
-
-            <ul class="social-list" aria-label="Social profiles">
-                <li>
-                    <a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/" target="_blank"
-                       rel="noopener" class="social-link" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/>
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener"
-                       class="social-link" aria-label="ORCID">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
-                        </svg>
-                    </a>
-                </li>
-            </ul>
-
-        </div>
-
-    </aside>
-
-
-    <!-- #MAIN CONTENT -->
-    <div class="main-content">
-
-        <!-- #TOOLBAR -->
-        <div class="toolbar">
-            <nav class="navbar" aria-label="Primary">
-                <ul class="navbar-list" role="tablist">
-                    <li role="presentation">
-                        <button class="navbar-link active" data-nav-link data-key="about" role="tab"
-                                id="tab-about" aria-selected="true" aria-controls="panel-about"
-                                tabindex="0" type="button" data-i18n="nav.about">About</button>
-                    </li>
-                    <li role="presentation">
-                        <button class="navbar-link" data-nav-link data-key="resume" role="tab"
-                                id="tab-resume" aria-selected="false" aria-controls="panel-resume"
-                                tabindex="-1" type="button" data-i18n="nav.resume">Resume</button>
-                    </li>
-                </ul>
-            </nav>
-
-            <div class="controls" role="group" aria-label="Site preferences">
-                <button class="ctrl-btn" data-theme-toggle type="button" aria-label="Switch theme">
-                    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        <ul class="hero-social" aria-label="Social profiles">
+            <li>
+                <a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/" target="_blank"
+                   rel="noopener" class="social-link" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/>
                     </svg>
-                    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </a>
+            </li>
+            <li>
+                <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener"
+                   class="social-link" aria-label="ORCID">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                        <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
                     </svg>
-                </button>
-                <button class="ctrl-btn ctrl-lang" data-lang-toggle type="button"
-                        aria-label="Switch language">
-                    <span class="ctrl-lang-label">EL</span>
-                </button>
-            </div>
+                </a>
+            </li>
+            <li>
+                <a href="mailto:smyrlis@sphynx.ch" class="social-link" aria-label="Email">
+                    <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="hero-stats">
+            <li class="stat">
+                <span class="stat-value">30+</span>
+                <span class="stat-label" data-i18n="stats.projects">EU projects</span>
+            </li>
+            <li class="stat">
+                <span class="stat-value">10+</span>
+                <span class="stat-label" data-i18n="stats.years">Years in cybersec</span>
+            </li>
+            <li class="stat">
+                <span class="stat-value">PhD</span>
+                <span class="stat-label" data-i18n="stats.phd">City, University of London</span>
+            </li>
+        </ul>
+    </section>
+
+
+    <!-- #ABOUT -->
+    <section class="section" id="about">
+        <p class="eyebrow eyebrow--dark" data-i18n="about.eyebrow">About</p>
+        <h2 class="section-title" data-i18n="about.title">Securing software, from research to production</h2>
+
+        <div class="prose">
+            <p data-i18n-html="about.p1">
+                Michalis Smyrlis is a cybersecurity researcher and software engineer. He holds a
+                BSc from the <strong>University of Crete</strong> and a PhD from <strong>City,
+                University of London</strong>, where his doctoral research introduced a hybrid
+                approach to cyber risk evaluation.
+            </p>
+            <p data-i18n-html="about.p2">
+                As <strong>CTO at Sphynx</strong>, he leads the company's technical direction —
+                architecting secure software, setting engineering standards, and delivering
+                cybersecurity products from design to production. He has contributed to
+                <strong>30+ European research projects</strong>, many of them as technical
+                coordinator.
+            </p>
+            <p data-i18n-html="about.p3">
+                He is also a <strong>Scientific Collaborator</strong> at the European University
+                of Cyprus, where he teaches and supervises postgraduate research in the MSc
+                Cybersecurity programme.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- #FOCUS -->
+    <section class="section" id="focus">
+        <p class="eyebrow eyebrow--dark" data-i18n="focus.eyebrow">Focus areas</p>
+        <h2 class="section-title" data-i18n="focus.title">What I work on</h2>
+
+        <ul class="service-list bento">
+
+            <li class="service-item bento-item bento-item--wide">
+                <div class="service-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                        <path d="M12 8v4"/>
+                        <path d="M12 16h.01"/>
+                    </svg>
+                </div>
+                <div class="service-content-box">
+                    <h3 class="h4 service-item-title" data-i18n="focus.1.title">Cyber risk assessment</h3>
+                    <p class="service-item-text" data-i18n-html="focus.1.text">
+                        His doctoral research introduced a hybrid approach to cyber risk
+                        evaluation, which he continues to extend in practice — modelling threats,
+                        quantifying exposure, and translating risk into concrete engineering
+                        decisions.
+                    </p>
+                </div>
+            </li>
+
+            <li class="service-item bento-item">
+                <div class="service-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+                        <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
+                        <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+                    </svg>
+                </div>
+                <div class="service-content-box">
+                    <h3 class="h4 service-item-title" data-i18n="focus.2.title">Secure software architecture</h3>
+                    <p class="service-item-text" data-i18n-html="focus.2.text">
+                        At Sphynx he designs systems security-first — defining architecture,
+                        enforcing security-by-design, and keeping the codebase scalable and
+                        maintainable.
+                    </p>
+                </div>
+            </li>
+
+            <li class="service-item bento-item">
+                <div class="service-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+                        <path d="M22 10v6"/>
+                        <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+                    </svg>
+                </div>
+                <div class="service-content-box">
+                    <h3 class="h4 service-item-title" data-i18n="focus.3.title">Teaching &amp; thesis supervision</h3>
+                    <p class="service-item-text" data-i18n-html="focus.3.text">
+                        He teaches cybersecurity courses at MSc level and supervises Master's
+                        theses at the European University of Cyprus.
+                    </p>
+                </div>
+            </li>
+
+            <li class="service-item bento-item bento-item--wide">
+                <div class="service-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a14.5 14.5 0 0 0 0 20"/>
+                        <path d="M12 2a14.5 14.5 0 0 1 0 20"/>
+                        <path d="M2 12h20"/>
+                    </svg>
+                </div>
+                <div class="service-content-box">
+                    <h3 class="h4 service-item-title" data-i18n="focus.4.title">EU research &amp; innovation</h3>
+                    <p class="service-item-text" data-i18n-html="focus.4.text">
+                        He has contributed to <strong>30+ EU-funded cybersecurity projects</strong>,
+                        many as technical coordinator — translating research outputs into
+                        production-ready systems.
+                    </p>
+                </div>
+            </li>
+
+        </ul>
+    </section>
+
+
+    <!-- #RESEARCH -->
+    <section class="section" id="research">
+        <p class="eyebrow eyebrow--dark" data-i18n="research.eyebrow">Research</p>
+        <h2 class="section-title" data-i18n="research.title">Selected publications</h2>
+        <p class="research-lead" data-i18n-html="research.lead">
+            Peer-reviewed work in cyber risk, security training, and assurance. The full record is
+            on <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener">ORCID</a>.
+        </p>
+
+        <ol class="pub-list">
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1109/EDUCON62633.2025.11016646" target="_blank" rel="noopener">
+                    <span class="pub-year">2025</span>
+                    <span class="pub-body">
+                        <span class="pub-title">Towards the Design of Cyber Range Training Programs for Enhanced Preparedness: Investigating the Training Needs in Critical Infrastructures</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">IEEE EDUCON 2025</span>
+                            <span class="pub-type" data-i18n="pub.conference">Conference paper</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1007/s10207-024-00820-4" target="_blank" rel="noopener">
+                    <span class="pub-year">2024</span>
+                    <span class="pub-body">
+                        <span class="pub-title">RAMA: a risk assessment solution for healthcare organizations</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">International Journal of Information Security</span>
+                            <span class="pub-type" data-i18n="pub.journal">Journal article</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1109/ACCESS.2022.3225074" target="_blank" rel="noopener">
+                    <span class="pub-year">2022</span>
+                    <span class="pub-body">
+                        <span class="pub-title">Cybersecurity for Industrial Internet of Things: Architecture, Models and Lessons Learned</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">IEEE Access</span>
+                            <span class="pub-type" data-i18n="pub.journal">Journal article</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.3390/app11115165" target="_blank" rel="noopener">
+                    <span class="pub-year">2021</span>
+                    <span class="pub-body">
+                        <span class="pub-title">CYRA: A Model-Driven CYber Range Assurance Platform</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">Applied Sciences</span>
+                            <span class="pub-type" data-i18n="pub.journal">Journal article</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1109/CSR51186.2021.9527963" target="_blank" rel="noopener">
+                    <span class="pub-year">2021</span>
+                    <span class="pub-body">
+                        <span class="pub-title">The THREAT-ARREST cyber range platform</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">IEEE CSR 2021</span>
+                            <span class="pub-type" data-i18n="pub.conference">Conference paper</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.3390/app10165702" target="_blank" rel="noopener">
+                    <span class="pub-year">2020</span>
+                    <span class="pub-body">
+                        <span class="pub-title">Modern Aspects of Cyber-Security Training and Continuous Adaptation of Programmes to Trainees</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">Applied Sciences</span>
+                            <span class="pub-type" data-i18n="pub.journal">Journal article</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1007/978-3-030-62433-0_2" target="_blank" rel="noopener">
+                    <span class="pub-year">2020</span>
+                    <span class="pub-body">
+                        <span class="pub-title">Cyber Range Training Programme Specification Through Cyber Threat and Training Preparation Models</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">Springer LNCS</span>
+                            <span class="pub-type" data-i18n="pub.chapter">Book chapter</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1007/978-3-030-42051-2_12" target="_blank" rel="noopener">
+                    <span class="pub-year">2020</span>
+                    <span class="pub-body">
+                        <span class="pub-title">Model-Driven Cyber Range Training: A Cyber Security Assurance Perspective</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">Springer LNCS</span>
+                            <span class="pub-type" data-i18n="pub.chapter">Book chapter</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1007/978-3-030-42051-2_13" target="_blank" rel="noopener">
+                    <span class="pub-year">2020</span>
+                    <span class="pub-body">
+                        <span class="pub-title">Towards the Insurance of Healthcare Systems</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">Springer LNCS</span>
+                            <span class="pub-type" data-i18n="pub.chapter">Book chapter</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+            <li class="pub-item">
+                <a class="pub-link" href="https://doi.org/10.1109/bhi.2018.8333397" target="_blank" rel="noopener">
+                    <span class="pub-year">2018</span>
+                    <span class="pub-body">
+                        <span class="pub-title">A big data repository and architecture for managing hearing loss related data</span>
+                        <span class="pub-meta">
+                            <span class="pub-venue">IEEE BHI 2018</span>
+                            <span class="pub-type" data-i18n="pub.conference">Conference paper</span>
+                        </span>
+                    </span>
+                    <ion-icon name="arrow-forward-outline" class="pub-arrow" aria-hidden="true"></ion-icon>
+                </a>
+            </li>
+
+        </ol>
+    </section>
+
+
+    <!-- #EXPERIENCE -->
+    <section class="section" id="experience">
+        <p class="eyebrow eyebrow--dark" data-i18n="exp.eyebrow">Career</p>
+        <h2 class="section-title" data-i18n="exp.title">Experience &amp; education</h2>
+
+        <div class="timeline">
+            <h3 class="timeline-heading" data-i18n="exp.heading">Experience</h3>
+            <ol class="timeline-list">
+
+                <li class="timeline-item">
+                    <span class="timeline-date">Jul 2025 — Present</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.1.title">Chief Technology Officer</h4>
+                    <p class="timeline-company">Sphynx</p>
+                    <p class="timeline-text" data-i18n-html="exp.1.text">
+                        Leads Sphynx's technical direction — secure software architecture,
+                        engineering standards, and product delivery. Recruits and mentors engineers,
+                        runs code reviews, and serves as technical lead across multiple EU-funded
+                        cybersecurity R&amp;I projects.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">Apr 2021 — Jun 2025</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.2.title">Chief Software Engineer</h4>
+                    <p class="timeline-company">Sphynx</p>
+                    <p class="timeline-text" data-i18n-html="exp.2.text">
+                        Owned software architecture and delivery for Sphynx's products. Defined
+                        development methodologies and coding standards, recruited and mentored
+                        engineers, and led multiple EU-funded projects.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">Oct 2023 — Present</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.3.title">Scientific Collaborator</h4>
+                    <p class="timeline-company" data-i18n="exp.3.company">European University Cyprus</p>
+                    <p class="timeline-text" data-i18n-html="exp.3.text">
+                        Instructor for cybersecurity courses and supervisor for MSc theses.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">2019 — Apr 2021</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.4.title">Senior Software Engineer</h4>
+                    <p class="timeline-company">Sphynx Technology Solutions AG</p>
+                    <p class="timeline-text" data-i18n-html="exp.4.text">
+                        Designed and built scalable software architectures for complex systems.
+                        Collaborated with cross-functional teams on requirements, specifications,
+                        and debugging.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">2016 — 2019</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.5.title">Software Engineer</h4>
+                    <p class="timeline-company">Empelor GmbH</p>
+                    <p class="timeline-text" data-i18n-html="exp.5.text">
+                        Research and development for the EVOTION H2020 project.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">2018 — 2019</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.6.title">Graduate Teaching Assistant</h4>
+                    <p class="timeline-company">City, University of London</p>
+                    <p class="timeline-text" data-i18n-html="exp.6.text">
+                        Taught <em>Security Audit and Certification</em> and
+                        <em>Systems Architecture</em>.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">2016 — 2019</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.7.title">Research Assistant</h4>
+                    <p class="timeline-company">City, University of London</p>
+                    <p class="timeline-text" data-i18n-html="exp.7.text">
+                        Centre for Adaptive Computing Systems (CeNACS). Research and development on
+                        EU-funded projects including TOREADOR and CyberSURE.
+                    </p>
+                </li>
+
+                <li class="timeline-item">
+                    <span class="timeline-date">May 2016 — Oct 2016</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="exp.8.title">Graduate Software Engineer</h4>
+                    <p class="timeline-company" data-i18n="exp.8.company">University General Hospital of Heraklion (PAGNI)</p>
+                    <p class="timeline-text" data-i18n-html="exp.8.text">
+                        Designed and built the official Android app for PAGNI.
+                    </p>
+                </li>
+
+            </ol>
         </div>
 
+        <div class="timeline">
+            <h3 class="timeline-heading" data-i18n="edu.heading">Education</h3>
+            <ol class="timeline-list">
 
-        <!-- #ABOUT -->
-        <article class="about active" data-page="about" id="panel-about"
-                 role="tabpanel" aria-labelledby="tab-about">
+                <li class="timeline-item">
+                    <span class="timeline-date">2017 — 2023</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="edu.1.title">PhD, Cybersecurity</h4>
+                    <p class="timeline-company" data-i18n="edu.1.company">City, University of London</p>
+                    <p class="timeline-text" data-i18n-html="edu.1.text">
+                        Thesis: <em>A hybrid approach to cyber risk evaluation.</em>
+                        Supervised by Prof. George Spanoudakis and Dr. Christos Kloukinas.
+                    </p>
+                    <p class="timeline-link">
+                        <a href="https://openaccess.city.ac.uk/id/eprint/31479/" target="_blank"
+                           rel="noopener" data-i18n="edu.1.link">Read the thesis →</a>
+                    </p>
+                </li>
 
-            <header class="hero">
-                <p class="eyebrow eyebrow--dark" data-i18n="about.eyebrow">About</p>
-                <h2 class="hero-title" data-i18n-html="about.title">
-                    Hi — I help teams build <em>secure</em> software,<br>
-                    from research to production.
-                </h2>
-                <p class="hero-kicker" data-i18n="about.kicker">
-                    CTO at Sphynx. Scientific Collaborator at the European University of Cyprus.
-                    Contributor and technical coordinator on 30+ EU cybersecurity research projects.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-value">30+</span>
-                        <span class="stat-label" data-i18n="stats.projects">EU projects</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">10+</span>
-                        <span class="stat-label" data-i18n="stats.years">Years in cybersec</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">PhD</span>
-                        <span class="stat-label" data-i18n="stats.phd">City, University of London</span>
-                    </div>
-                </div>
-            </header>
+                <li class="timeline-item">
+                    <span class="timeline-date">2012 — 2016</span>
+                    <h4 class="h4 timeline-item-title" data-i18n="edu.2.title">BSc, Computer Science</h4>
+                    <p class="timeline-company" data-i18n="edu.2.company">University of Crete</p>
+                    <p class="timeline-text" data-i18n-html="edu.2.text">
+                        Thesis: <em>Evaluation and extension of question-answering systems over medical texts.</em>
+                    </p>
+                </li>
 
-            <section class="about-text prose">
-                <p data-i18n-html="about.p1">
-                    I'm a cybersecurity researcher and software engineer. I hold a BSc from the
-                    <strong>University of Crete</strong> and a PhD from <strong>City, University of
-                    London</strong>, where my doctoral research introduced a hybrid approach to
-                    cyber risk evaluation.
-                </p>
-                <p data-i18n-html="about.p2">
-                    As <strong>CTO at Sphynx</strong>, I lead the company's technical direction —
-                    architecting secure software, setting engineering standards, and shipping
-                    cybersecurity products from design to delivery. I've contributed to
-                    <strong>30+ European research projects</strong>, many of them as technical
-                    coordinator.
-                </p>
-                <p data-i18n-html="about.p3">
-                    I'm also a <strong>Scientific Collaborator</strong> at the European University
-                    of Cyprus, where I teach and supervise postgraduate research in the MSc
-                    Cybersecurity programme.
-                </p>
-            </section>
-
-            <section class="service">
-
-                <div class="section-heading">
-                    <p class="eyebrow eyebrow--dark" data-i18n="focus.eyebrow">Focus areas</p>
-                    <h3 class="h3 service-title" data-i18n="focus.title">What I do</h3>
-                </div>
-
-                <ul class="service-list bento">
-
-                    <li class="service-item bento-item bento-item--wide">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-                                <path d="M12 8v4"/>
-                                <path d="M12 16h.01"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.1.title">Cyber risk assessment</h4>
-                            <p class="service-item-text" data-i18n-html="focus.1.text">
-                                My PhD introduced a <em>hybrid</em> approach to cyber risk evaluation. I
-                                keep extending it in practice — modelling threats, quantifying exposure,
-                                and turning risk into concrete engineering decisions.
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="service-item bento-item">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
-                                <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
-                                <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.2.title">Secure software architecture</h4>
-                            <p class="service-item-text" data-i18n-html="focus.2.text">
-                                At Sphynx I design systems security-first — defining architecture,
-                                enforcing security-by-design, and keeping the codebase scalable and
-                                maintainable.
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="service-item bento-item">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
-                                <path d="M22 10v6"/>
-                                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.3.title">Teaching &amp; thesis supervision</h4>
-                            <p class="service-item-text" data-i18n-html="focus.3.text">
-                                I teach cybersecurity courses at MSc level and supervise Master's theses
-                                at the European University of Cyprus.
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="service-item bento-item bento-item--wide">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 2a14.5 14.5 0 0 0 0 20"/>
-                                <path d="M12 2a14.5 14.5 0 0 1 0 20"/>
-                                <path d="M2 12h20"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.4.title">EU research &amp; innovation</h4>
-                            <p class="service-item-text" data-i18n-html="focus.4.text">
-                                I've contributed to <strong>30+ EU-funded cybersecurity projects</strong>,
-                                many as technical coordinator — translating research outputs into
-                                production-ready systems.
-                            </p>
-                        </div>
-                    </li>
-
-                </ul>
-            </section>
-
-        </article>
+            </ol>
+        </div>
+    </section>
 
 
-        <!-- #RESUME -->
-        <article class="resume" data-page="resume" id="panel-resume"
-                 role="tabpanel" aria-labelledby="tab-resume" hidden>
+    <!-- #CONTACT -->
+    <section class="section section--contact" id="contact">
+        <p class="eyebrow eyebrow--dark" data-i18n="contact.eyebrow">Contact</p>
+        <h2 class="section-title" data-i18n="contact.title">Let's build secure systems together</h2>
+        <p class="contact-lead" data-i18n="contact.lead">
+            Open to research collaborations, technical advisory, and conversations about secure
+            software and cyber risk.
+        </p>
 
-            <header class="hero">
-                <p class="eyebrow eyebrow--dark" data-i18n="resume.eyebrow">Resume</p>
-                <h2 class="hero-title" data-i18n-html="resume.title">
-                    A career in cybersecurity —<br>
-                    research, engineering, and teaching.
-                </h2>
-                <div class="cv-download">
-                    <a href="./assets/cv/Michalis_Smyrlis_CV.pdf" download class="btn btn-primary">
-                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                             stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        <span data-i18n="btn.download">Download CV</span>
-                    </a>
-                    <a href="mailto:smyrlis@sphynx.ch" class="btn btn-ghost">
-                        <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-                        <span data-i18n="btn.contact">Get in touch</span>
-                    </a>
-                </div>
-            </header>
+        <div class="contact-grid">
+            <a href="mailto:smyrlis@sphynx.ch" class="contact-card">
+                <span class="contact-card-label" data-i18n="contact.work">Work</span>
+                <span class="contact-card-value">smyrlis@sphynx.ch</span>
+            </a>
+            <a href="mailto:smyrlis@outlook.com" class="contact-card">
+                <span class="contact-card-label" data-i18n="contact.personal">Personal</span>
+                <span class="contact-card-value">smyrlis@outlook.com</span>
+            </a>
+            <a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/" target="_blank"
+               rel="noopener" class="contact-card">
+                <span class="contact-card-label">LinkedIn</span>
+                <span class="contact-card-value">in/michalis-smyrlis</span>
+            </a>
+            <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener"
+               class="contact-card">
+                <span class="contact-card-label">ORCID</span>
+                <span class="contact-card-value">0000-0001-9527-516X</span>
+            </a>
+        </div>
+    </section>
 
-            <section class="timeline">
 
-                <div class="section-heading">
-                    <p class="eyebrow eyebrow--dark" data-i18n="edu.eyebrow">01 — Education</p>
-                </div>
-
-                <ol class="timeline-list">
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2017 — 2023</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="edu.1.title">PhD, Cybersecurity</h4>
-                        <p class="timeline-company" data-i18n="edu.1.company">City, University of London</p>
-                        <p class="timeline-text" data-i18n-html="edu.1.text">
-                            Thesis: <em>A hybrid approach to cyber risk evaluation.</em>
-                            Supervised by Prof. George Spanoudakis and Dr. Christos Kloukinas.
-                        </p>
-                        <p class="timeline-link">
-                            <a href="https://openaccess.city.ac.uk/id/eprint/31479/" target="_blank"
-                               rel="noopener" data-i18n="edu.1.link">Read the thesis →</a>
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2012 — 2016</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="edu.2.title">BSc, Computer Science</h4>
-                        <p class="timeline-company" data-i18n="edu.2.company">University of Crete</p>
-                        <p class="timeline-text" data-i18n-html="edu.2.text">
-                            Thesis: <em>Evaluation and extension of question-answering systems over medical texts.</em>
-                        </p>
-                    </li>
-
-                </ol>
-
-            </section>
-
-            <section class="timeline">
-
-                <div class="section-heading">
-                    <p class="eyebrow eyebrow--dark" data-i18n="exp.eyebrow">02 — Experience</p>
-                </div>
-
-                <ol class="timeline-list">
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">Jul 2025 — Present</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.1.title">Chief Technology Officer</h4>
-                        <p class="timeline-company">Sphynx</p>
-                        <p class="timeline-text" data-i18n-html="exp.1.text">
-                            I lead Sphynx's technical direction — secure software architecture,
-                            engineering standards, and product delivery. I recruit and mentor engineers,
-                            run code reviews, and serve as technical lead across multiple EU-funded
-                            cybersecurity R&amp;I projects.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">Apr 2021 — Jun 2025</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.2.title">Chief Software Engineer</h4>
-                        <p class="timeline-company">Sphynx</p>
-                        <p class="timeline-text" data-i18n-html="exp.2.text">
-                            Owned software architecture and delivery for Sphynx's products. Set
-                            development methodologies and coding standards, recruited and mentored
-                            engineers, and led multiple EU-funded projects.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">Oct 2023 — Present</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.3.title">Scientific Collaborator</h4>
-                        <p class="timeline-company" data-i18n="exp.3.company">European University Cyprus</p>
-                        <p class="timeline-text" data-i18n-html="exp.3.text">
-                            Instructor for cybersecurity courses and supervisor for MSc theses.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2019 — Apr 2021</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.4.title">Senior Software Engineer</h4>
-                        <p class="timeline-company">Sphynx Technology Solutions AG</p>
-                        <p class="timeline-text" data-i18n-html="exp.4.text">
-                            Designed and built scalable software architectures for complex systems.
-                            Worked with cross-functional teams on requirements, specs, and debugging.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2016 — 2019</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.5.title">Software Engineer</h4>
-                        <p class="timeline-company">Empelor GmbH</p>
-                        <p class="timeline-text" data-i18n-html="exp.5.text">
-                            R&amp;D for the EVOTION H2020 project.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2018 — 2019</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.6.title">Graduate Teaching Assistant</h4>
-                        <p class="timeline-company">City, University of London</p>
-                        <p class="timeline-text" data-i18n-html="exp.6.text">
-                            Taught <em>Security Audit and Certification</em> and
-                            <em>Systems Architecture</em>.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2016 — 2019</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.7.title">Research Assistant</h4>
-                        <p class="timeline-company">City, University of London</p>
-                        <p class="timeline-text" data-i18n-html="exp.7.text">
-                            Centre for Adaptive Computing Systems (CeNACS). R&amp;D on EU-funded
-                            projects including TOREADOR and CyberSURE.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">May 2016 — Oct 2016</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.8.title">Graduate Software Engineer</h4>
-                        <p class="timeline-company" data-i18n="exp.8.company">University General Hospital of Heraklion (PAGNI)</p>
-                        <p class="timeline-text" data-i18n-html="exp.8.text">
-                            Designed and built the official Android app for PAGNI.
-                        </p>
-                    </li>
-
-                </ol>
-
-            </section>
-
-        </article>
-
-    </div>
+    <footer class="site-footer">
+        <p>© <span data-year>2026</span> Michalis Smyrlis</p>
+        <a href="https://www.sphynx.ch" target="_blank" rel="noopener">Sphynx</a>
+    </footer>
 
 </main>
 
