@@ -122,7 +122,12 @@
       '',
     ]).slice(0, -1),
 
-    'career.log': () => Array.from(document.querySelectorAll('.entry')).map((entry) =>
+    'publications.txt': () => Array.from(document.querySelectorAll('#research .entry')).flatMap((entry) => [
+      clean(entry.querySelector('.entry-date')) + '  ' + clean(entry.querySelector('h3')),
+      '      ' + clean(entry.querySelector('.entry-org')),
+    ]),
+
+    'career.log': () => Array.from(document.querySelectorAll('#career .entry')).map((entry) =>
       clean(entry.querySelector('.entry-date')).padEnd(22) +
       clean(entry.querySelector('h4')) + ', ' + clean(entry.querySelector('.entry-org'))),
 

@@ -12,6 +12,7 @@ const i18n = {
 
     'nav.register': 'Risk register',
     'nav.about': 'About',
+    'nav.research': 'Publications',
     'nav.career': 'Career',
     'nav.contact': 'Contact',
 
@@ -73,6 +74,12 @@ const i18n = {
     'about.p2': "As <strong>CTO at Sphynx</strong>, I lead the company's technical direction — architecting secure software, setting engineering standards, and shipping cybersecurity products from design to delivery. I've contributed to <strong>30+ European research projects</strong>, many of them as technical coordinator.",
     'about.p3': "I'm also a <strong>Scientific Collaborator</strong> at the European University of Cyprus, where I teach and supervise postgraduate research in the MSc Cybersecurity programme.",
 
+    'research.title': 'Publications',
+    'research.lead': 'Selected peer-reviewed work on cyber risk, security training and assurance. The full record is on <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener">ORCID</a>.',
+    'pub.journal': 'journal article',
+    'pub.conference': 'conference paper',
+    'pub.chapter': 'book chapter',
+
     'career.title': 'Career',
     'career.cv': 'Download CV (PDF)',
     'career.exp': 'Experience',
@@ -124,6 +131,7 @@ const i18n = {
 
     'nav.register': 'Μητρώο κινδύνων',
     'nav.about': 'Σχετικά',
+    'nav.research': 'Δημοσιεύσεις',
     'nav.career': 'Πορεία',
     'nav.contact': 'Επικοινωνία',
 
@@ -184,6 +192,12 @@ const i18n = {
     'about.p1': 'Είμαι ερευνητής κυβερνοασφάλειας και μηχανικός λογισμικού. Κατέχω BSc από το <strong>Πανεπιστήμιο Κρήτης</strong> και PhD από το <strong>City, University of London</strong>, όπου η διδακτορική μου έρευνα εισήγαγε μια υβριδική προσέγγιση στην αξιολόγηση κυβερνοκινδύνου.',
     'about.p2': 'Ως <strong>Τεχνικός Διευθυντής στη Sphynx</strong>, ηγούμαι της τεχνικής κατεύθυνσης της εταιρείας — σχεδιάζοντας ασφαλές λογισμικό, θέτοντας πρότυπα μηχανικής, και παραδίδοντας προϊόντα κυβερνοασφάλειας από τον σχεδιασμό στην παραγωγή. Έχω συνεισφέρει σε <strong>30+ ευρωπαϊκά ερευνητικά έργα</strong>, πολλά ως τεχνικός συντονιστής.',
     'about.p3': 'Είμαι επίσης <strong>Επιστημονικός Συνεργάτης</strong> στο Ευρωπαϊκό Πανεπιστήμιο Κύπρου, όπου διδάσκω και επιβλέπω μεταπτυχιακή έρευνα στο πρόγραμμα MSc Κυβερνοασφάλειας.',
+
+    'research.title': 'Δημοσιεύσεις',
+    'research.lead': 'Επιλεγμένες δημοσιεύσεις με κρίση σε κυβερνοκίνδυνο, εκπαίδευση ασφάλειας και διασφάλιση. Το πλήρες αρχείο είναι στο <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener">ORCID</a>.',
+    'pub.journal': 'άρθρο περιοδικού',
+    'pub.conference': 'άρθρο συνεδρίου',
+    'pub.chapter': 'κεφάλαιο βιβλίου',
 
     'career.title': 'Πορεία',
     'career.cv': 'Κατέβασμα CV (PDF)',

@@ -762,6 +762,7 @@ kbd {
   background: var(--low);
 }
 
+.entry-body h3,
 .entry-body h4 {
   font-size: var(--fs-body);
   font-weight: 650;
@@ -778,6 +779,15 @@ kbd {
 }
 
 .entry-text em { color: var(--text); }
+
+/* publications share the career log's rows; the year needs a narrower rail */
+.pub h3 { font-weight: 600; text-wrap: pretty; max-width: 62ch; }
+
+.pub h3 a { text-decoration-color: transparent; }
+
+.pub h3 a:hover { text-decoration-color: currentColor; }
+
+.pub .entry-org { margin-top: 4px; }
 
 
 /*-----------------------------------*\
@@ -961,6 +971,8 @@ kbd {
   .tool-text { display: inline; }
 
   .entry { grid-template-columns: 11.5rem minmax(0, 1fr); }
+
+  .pub { grid-template-columns: 4.5rem minmax(0, 1fr); }
 
   /* dock the terminal to the bottom once there is no on-screen keyboard to dodge */
   .term {
