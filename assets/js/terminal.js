@@ -368,7 +368,7 @@
     if (!dialog.open) dialog.showModal();
     if (!greeted) {
       greeted = true;
-      print('Restricted shell on smyrlis.github.io. Type help to see what you can do.', 'dim');
+      print('Restricted shell on smyrlis.eu. Type help to see what you can do.', 'dim');
     }
     input.focus();
     if (command) run(command);
