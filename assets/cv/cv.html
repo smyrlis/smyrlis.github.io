@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!--
+    Source of Michalis_Smyrlis_CV.pdf. Edit this file, then rebuild the PDF from the
+    repository root (needs Chrome or Edge, and a network connection for the fonts):
+
+    & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf="$PWD\assets\cv\Michalis_Smyrlis_CV.pdf" "$PWD\assets\cv\cv.html"
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="author" content="Michalis Smyrlis">
+    <title>Michalis Smyrlis — Curriculum Vitae</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,slnt,wght@0..100,0..100,-12..0,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 17mm 17mm;
+
+            @bottom-left {
+                content: "Michalis Smyrlis, curriculum vitae";
+                font-family: 'JetBrains Mono', Consolas, monospace;
+                font-size: 7pt;
+                color: #566178;
+            }
+
+            @bottom-right {
+                content: counter(page) " / " counter(pages);
+                font-family: 'JetBrains Mono', Consolas, monospace;
+                font-size: 7pt;
+                color: #566178;
+            }
+        }
+
+        :root {
+            --ink: #0F1524;
+            --soft: #2C3548;
+            --muted: #566178;
+            --line: #CFD6E0;
+            --sans: 'Commissioner', 'Segoe UI', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', Consolas, monospace;
+            --rail: 34mm;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { font-family: var(--sans); color: var(--soft); background: #fff; }
+
+        body {
+            font-size: 9.6pt;
+            line-height: 1.45;
+            -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        em { color: var(--ink); }
+
+        strong { color: var(--ink); font-weight: 650; }
+
+        ol, ul { list-style: none; }
+
+
+        /* ---------- header ---------- */
+
+        .head {
+            padding-bottom: 4.5mm;
+            border-bottom: 1.4pt solid var(--ink);
+        }
+
+        h1 {
+            font-size: 30pt;
+            font-weight: 800;
+            font-variation-settings: 'FLAR' 100, 'VOLM' 0;
+            letter-spacing: -0.035em;
+            line-height: 1;
+            color: var(--ink);
+        }
+
+        .role {
+            margin-top: 2.5mm;
+            font-size: 11pt;
+            color: var(--ink);
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1mm 7mm;
+            margin-top: 3.5mm;
+            font-family: var(--mono);
+            font-size: 7.8pt;
+            color: var(--soft);
+        }
+
+        .profile {
+            margin-top: 4.5mm;
+            max-width: 140mm;
+            text-wrap: balance;
+            font-size: 10.4pt;
+            line-height: 1.5;
+            color: var(--ink);
+        }
+
+
+        /* ---------- sections ---------- */
+
+        section { margin-top: 5mm; }
+
+        h2 {
+            padding-bottom: 1.4mm;
+            margin-bottom: 1mm;
+            border-bottom: 0.5pt solid var(--line);
+            font-size: 12pt;
+            font-weight: 700;
+            font-variation-settings: 'FLAR' 100;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+            break-after: avoid;
+        }
+
+        h3 {
+            margin: 3.4mm 0 0.6mm;
+            font-family: var(--mono);
+            font-size: 8pt;
+            font-weight: 500;
+            color: var(--muted);
+            break-after: avoid;
+        }
+
+        /* one row: a label or date in the rail, the content beside it */
+        .row {
+            display: grid;
+            grid-template-columns: var(--rail) minmax(0, 1fr);
+            column-gap: 4mm;
+            padding: 1.05mm 0;
+            break-inside: avoid;
+        }
+
+        .when {
+            padding-top: 0.45mm;
+            font-family: var(--mono);
+            font-size: 7.8pt;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .row .what b {
+            font-weight: 650;
+            color: var(--ink);
+        }
+
+        .row .where { color: var(--muted); }
+
+        .row .what b + .where::before { content: "\00a0\00a0"; }
+
+        .note { display: block; margin-top: 0.3mm; }
+
+        .row-plain { padding: 1.25mm 0; }
+
+
+        /* ---------- publications ---------- */
+
+        .pubs { counter-reset: pub; }
+
+        .pubs li {
+            counter-increment: pub;
+            display: grid;
+            grid-template-columns: 6mm minmax(0, 1fr);
+            padding: 1mm 0;
+            font-size: 9pt;
+            line-height: 1.42;
+            break-inside: avoid;
+        }
+
+        .pubs li::before {
+            content: counter(pub);
+            padding-top: 0.45mm;
+            font-family: var(--mono);
+            font-size: 7.8pt;
+            color: var(--muted);
+        }
+
+
+        /* ---------- on screen only ---------- */
+
+        @media screen {
+            html { background: #ECEFF3; }
+
+            body {
+                width: 210mm;
+                max-width: 100%;
+                margin: 8mm auto;
+                padding: 15mm 17mm 17mm;
+                background: #fff;
+                border: 1px solid var(--line);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="head">
+    <h1>Michalis Smyrlis, PhD</h1>
+    <p class="role">Chief Technology Officer at Sphynx and cybersecurity researcher</p>
+    <ul class="contact">
+        <li><a href="mailto:smyrlis@outlook.com">smyrlis@outlook.com</a></li>
+        <li><a href="https://smyrlis.github.io/">smyrlis.github.io</a></li>
+        <li><a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/">linkedin.com/in/michalis-smyrlis-868672129</a></li>
+        <li><a href="https://orcid.org/0000-0001-9527-516X">orcid.org/0000-0001-9527-516X</a></li>
+    </ul>
+</header>
+
+<p class="profile">Secure software architect and engineering lead, coordinating EU-funded cybersecurity research projects.</p>
+
+
+<section>
+    <h2>Experience</h2>
+
+    <div class="row">
+        <p class="when">Jul 2025 – Present</p>
+        <p class="what"><b>Chief Technology Officer (CTO)</b><span class="where">Sphynx</span></p>
+    </div>
+    <div class="row">
+        <p class="when">Apr 2021 – Jun 2025</p>
+        <p class="what"><b>Chief Software Engineer</b><span class="where">Sphynx</span></p>
+    </div>
+    <div class="row">
+        <p class="when">2019 – Apr 2021</p>
+        <p class="what"><b>Senior Software Engineer</b><span class="where">Sphynx</span></p>
+    </div>
+    <div class="row">
+        <p class="when">2018 – 2019</p>
+        <p class="what"><b>Consultant</b><span class="where">Empelor GmbH</span></p>
+    </div>
+    <div class="row">
+        <p class="when">2016 – 2018</p>
+        <p class="what"><b>Software Engineer</b><span class="where">Empelor GmbH</span></p>
+    </div>
+    <div class="row">
+        <p class="when">May 2016 – Oct 2016</p>
+        <p class="what"><b>Graduate Software Engineer</b><span class="where">University General Hospital of Heraklion (PAGNI)</span></p>
+    </div>
+</section>
+
+
+<section>
+    <h2>Teaching and research</h2>
+
+    <div class="row">
+        <p class="when">Oct 2023 – Present</p>
+        <p class="what"><b>Scientific Collaborator</b><span class="where">European University Cyprus</span></p>
+    </div>
+    <div class="row">
+        <p class="when">2018 – 2019</p>
+        <p class="what"><b>Graduate Teaching Assistant</b><span class="where">City, University of London</span></p>
+    </div>
+    <div class="row">
+        <p class="when">Nov 2016 – 2019</p>
+        <p class="what"><b>Research Assistant</b><span class="where">City, University of London</span></p>
+    </div>
+</section>
+
+
+<section>
+    <h2>Education</h2>
+
+    <div class="row">
+        <p class="when">2017 – 2023</p>
+        <p class="what">
+            <b>PhD in Cybersecurity</b><span class="where">School of Mathematics, Computer Science and Engineering, City, University of London</span>
+            <span class="note">Thesis: <a href="https://openaccess.city.ac.uk/id/eprint/31479/"><em>A hybrid approach to cyber risk evaluation</em></a></span>
+        </p>
+    </div>
+    <div class="row">
+        <p class="when">2012 – 2016</p>
+        <p class="what">
+            <b>BSc in Computer Science</b><span class="where">Computer Science Department, University of Crete</span>
+            <span class="note">Thesis: <em>Evaluation and extension of question-answering systems over medical texts</em></span>
+        </p>
+    </div>
+</section>
+
+
+<section>
+    <h2>Publications</h2>
+
+    <h3>Journal articles</h3>
+    <ol class="pubs">
+        <li><p><strong>M. Smyrlis</strong>, E. Floros, I. Basdekis, et al., “RAMA: A risk assessment solution for healthcare organizations,” <em>International Journal of Information Security</em>, pp. 1–18, 2024.</p></li>
+        <li><p>G. Bravos, A. J. Cabrera, C. Correa, et al., “Cybersecurity for industrial internet of things: Architecture, models and lessons learned,” <em>IEEE Access</em>, vol. 10, pp. 124747–124765, 2022.</p></li>
+        <li><p><strong>M. Smyrlis</strong>, I. Somarakis, G. Spanoudakis, G. Hatzivasilis, and S. Ioannidis, “CYRA: A model-driven cyber range assurance platform,” <em>Applied Sciences</em>, vol. 11, no. 11, p. 5165, 2021.</p></li>
+        <li><p><strong>M. Smyrlis</strong>, G. Spanoudakis, and K. Fysarakis, “Teaching users new IoT tricks: A model-driven cyber range for IoT security training,” <em>IEEE Internet of Things Magazine</em>, pp. 1–10, 2021.</p></li>
+        <li><p>G. Hatzivasilis, S. Ioannidis, <strong>M. Smyrlis</strong>, et al., “Modern aspects of cyber-security training and continuous adaptation of programmes to trainees,” <em>Applied Sciences</em>, vol. 10, no. 16, p. 5702, 2020.</p></li>
+    </ol>
+
+    <h3>Conference proceedings</h3>
+    <ol class="pubs">
+        <li><p>E. Floros, E. Stavrou, <strong>M. Smyrlis</strong>, et al., “Towards the design of cyber range training programs for enhanced preparedness: Investigating the training needs in critical infrastructures,” in <em>2025 IEEE Global Engineering Education Conference (EDUCON)</em>, IEEE, 2025, pp. 1–10.</p></li>
+        <li><p>G. Hatzivasilis, S. Ioannidis, <strong>M. Smyrlis</strong>, et al., “The THREAT-ARREST cyber range platform,” in <em>2021 IEEE International Conference on Cyber Security and Resilience (CSR)</em>, IEEE, 2021, pp. 422–427.</p></li>
+        <li><p><strong>M. Smyrlis</strong>, K. Fysarakis, G. Spanoudakis, and G. Hatzivasilis, “Cyber range training programme specification through cyber threat and training preparation models,” in <em>International Workshop on Model-Driven Simulation and Training Environments for Cybersecurity</em>, Springer, 2020, pp. 22–37.</p></li>
+        <li><p>I. Somarakis, <strong>M. Smyrlis</strong>, K. Fysarakis, and G. Spanoudakis, “Model-driven cyber range training: A cyber security assurance perspective,” in <em>International Workshop on Information and Operational Technology Security Systems</em>, Springer, 2019, pp. 172–184.</p></li>
+        <li><p>B. Ye, I. Basdekis, <strong>M. Smyrlis</strong>, G. Spanoudakis, and K. Koloutsou, “A big data repository and architecture for managing hearing loss related data,” in <em>2018 IEEE EMBS International Conference on Biomedical &amp; Health Informatics (BHI)</em>, IEEE, 2018, pp. 174–177.</p></li>
+    </ol>
+
+    <h3>White papers</h3>
+    <ol class="pubs">
+        <li><p>K. Lampropoulos, <strong>M. Smyrlis</strong>, A. Zarras, et al., “White paper on cybersecurity in the healthcare sector. The HEIR solution,” 2023.</p></li>
+    </ol>
+</section>
+
+
+<section>
+    <h2>Skills</h2>
+
+    <div class="row">
+        <p class="when">Languages</p>
+        <p class="what">Greek (native), English (C2), French (B1)</p>
+    </div>
+    <div class="row">
+        <p class="when">Technical</p>
+        <p class="what">
+            Java, software architecture, design patterns, database management, version control (Git),
+            code review and quality assurance, debugging and troubleshooting, API design, CI/CD pipelines,
+            containerization (Docker), technical leadership, agile methodologies, adaptability
+        </p>
+    </div>
+    <div class="row">
+        <p class="when">Other</p>
+        <p class="what">Project management, team leadership, academic research, teaching, training, consultation</p>
+    </div>
+</section>
+
+
+<section>
+    <h2>Research activities</h2>
+
+    <div class="row">
+        <p class="when">EU projects</p>
+        <p class="what">
+            SecAwarenessTruss (Technical Coordinator), ERMIS (Technical Coordinator), MIRANDA, HEIR, ENERMAN,
+            SENTINEL, ASCAPE, TOREADOR, EVOTION, CyberSURE, CyberSANE, SPIDER, RESIST, C4IIoT, THREAT-ARREST,
+            SMART-BEAR, CYRENE, and others
+        </p>
+    </div>
+    <div class="row">
+        <p class="when">Conferences</p>
+        <p class="what">
+            Chaired and co-chaired international conferences. Technical Program Committee chair and member.
+            Workshop organizer (SCENE 2023 and 2024, CRIRM 2025)
+        </p>
+    </div>
+    <div class="row">
+        <p class="when">Journals</p>
+        <p class="what">
+            Topic Editor, Special Issue Guest Editor, and reviewer for academic journals
+            (Cluster Computing, International Journal of Information Security, Scientific Reports, and others)
+        </p>
+    </div>
+    <div class="row">
+        <p class="when">Supervision</p>
+        <p class="what">Master's theses, European University Cyprus</p>
+    </div>
+</section>
+
+
+<section>
+    <h2>References</h2>
+    <p class="row-plain">Available on request</p>
+</section>
+
+</body>
+
+</html>

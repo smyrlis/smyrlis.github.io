@@ -3,209 +3,352 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" data-i18n-meta="desc"
+    <meta name="description"
           content="I'm Michalis Smyrlis — CTO at Sphynx and cybersecurity researcher. I architect secure software, lead engineering teams, and coordinate EU-funded research projects.">
-    <meta name="theme-color" content="#0b0d0c" data-theme-color-dark>
+    <meta name="theme-color" content="#0E1320">
 
-    <title data-i18n-meta="title">Michalis Smyrlis — CTO & Cybersecurity Researcher</title>
+    <title>Michalis Smyrlis — CTO & Cybersecurity Researcher</title>
 
     <link rel="canonical" href="https://smyrlis.github.io/">
     <link rel="shortcut icon" href="./assets/images/logo.png" type="image/x-icon">
 
     <meta property="og:title" content="Michalis Smyrlis — CTO & Cybersecurity Researcher"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:image" content="./assets/images/logo_1.png"/>
+    <meta property="og:image" content="https://smyrlis.github.io/assets/images/logo_1.png"/>
     <meta property="og:url" content="https://smyrlis.github.io"/>
     <meta property="og:description"
           content="CTO at Sphynx. Cybersecurity researcher. Architecting secure software from research to production."/>
 
-    <!-- Prevent theme flash: set data-theme before CSS loads -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
-      })();
-    </script>
+    <!-- Sets data-theme before the stylesheet loads, so the page never flashes the wrong theme -->
+    <script src="./assets/js/theme.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,14..144,400;1,14..144,500&display=swap">
+          href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,slnt,wght@0..100,0..100,-12..0,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap">
 
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body>
 
-<div class="grain" aria-hidden="true"></div>
+<!--
+    Hello, source reader. Recon is always step one.
 
-<main>
+    flag{recon_starts_with_view_source}
 
-    <!-- #SIDEBAR -->
-    <aside class="sidebar" data-sidebar aria-label="Profile">
+    Press ` on the page to open the terminal, then run:  submit flag{...}
+    Four more are hidden. Type "flags" in the terminal for hints.
+-->
 
-        <div class="sidebar-info">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
-            <figure class="avatar-box">
-                <img src="./assets/images/smyrlis.png" alt="Portrait of Michalis Smyrlis"
-                     width="80" height="80" loading="eager">
-                <span class="avatar-dot" aria-hidden="true"></span>
-            </figure>
+<header class="top">
+    <div class="wrap top-in">
 
-            <div class="info-content">
-                <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="sidebar.status">Currently at Sphynx</span></p>
-                <h1 class="name">Michalis Smyrlis<span class="name-dot">.</span></h1>
-                <p class="title" data-i18n="sidebar.title">CTO @ Sphynx · Cybersecurity researcher</p>
-            </div>
+        <a class="brand" href="#top" aria-label="Michalis Smyrlis, back to top">smyrlis:~$</a>
 
-            <button class="info_more-btn" data-sidebar-btn type="button"
-                    aria-expanded="false" aria-controls="sidebar-more">
-                <span data-i18n="sidebar.btn">Contact</span>
-                <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+        <nav class="nav" aria-label="Sections">
+            <a href="#register" data-i18n="nav.register">Risk register</a>
+            <a href="#about" data-i18n="nav.about">About</a>
+            <a href="#career" data-i18n="nav.career">Career</a>
+            <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="tools">
+            <button class="tool tool-flags" type="button" data-flag-counter hidden>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 22V4"/>
+                    <path d="M5 4h12l-2.5 4L17 12H5"/>
+                </svg>
+                <span data-flag-count>0/5</span>
             </button>
-
+            <button class="tool" type="button" data-lang-toggle>
+                <span data-lang-label>EL</span>
+            </button>
+            <button class="tool" type="button" data-theme-toggle aria-label="Switch theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <button class="tool tool-term" type="button" data-term-open data-i18n-aria="ctrl.terminal" aria-label="Terminal" hidden>
+                <span class="glyph" aria-hidden="true">&gt;_</span>
+                <span class="tool-text" data-i18n="ctrl.terminal">Terminal</span>
+            </button>
         </div>
 
-        <div class="sidebar-info_more" id="sidebar-more">
-
-            <div class="separator" role="presentation"></div>
-
-            <ul class="contacts-list">
-
-                <li class="contact-item">
-                    <div class="icon-box" aria-hidden="true">
-                        <ion-icon name="briefcase-outline"></ion-icon>
-                    </div>
-                    <div class="contact-info">
-                        <p class="contact-title" data-i18n="contact.employment">Employment</p>
-                        <a href="https://www.sphynx.ch" target="_blank" rel="noopener"
-                           class="contact-link">Sphynx</a>
-                    </div>
-                </li>
-
-                <li class="contact-item">
-                    <div class="icon-box" aria-hidden="true">
-                        <ion-icon name="mail-outline"></ion-icon>
-                    </div>
-                    <div class="contact-info">
-                        <p class="contact-title" data-i18n="contact.work">Work</p>
-                        <a href="mailto:smyrlis@sphynx.ch" class="contact-link">smyrlis@sphynx.ch</a>
-                    </div>
-                </li>
-
-                <li class="contact-item">
-                    <div class="icon-box" aria-hidden="true">
-                        <ion-icon name="at-outline"></ion-icon>
-                    </div>
-                    <div class="contact-info">
-                        <p class="contact-title" data-i18n="contact.personal">Personal</p>
-                        <a href="mailto:smyrlis@outlook.com" class="contact-link">smyrlis@outlook.com</a>
-                    </div>
-                </li>
-
-            </ul>
-
-            <div class="separator" role="presentation"></div>
-
-            <ul class="social-list" aria-label="Social profiles">
-                <li>
-                    <a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/" target="_blank"
-                       rel="noopener" class="social-link" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/>
-                        </svg>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener"
-                       class="social-link" aria-label="ORCID">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/>
-                        </svg>
-                    </a>
-                </li>
-            </ul>
-
-        </div>
-
-    </aside>
+    </div>
+</header>
 
 
-    <!-- #MAIN CONTENT -->
-    <div class="main-content">
+<main id="main">
 
-        <!-- #TOOLBAR -->
-        <div class="toolbar">
-            <nav class="navbar" aria-label="Primary">
-                <ul class="navbar-list" role="tablist">
-                    <li role="presentation">
-                        <button class="navbar-link active" data-nav-link data-key="about" role="tab"
-                                id="tab-about" aria-selected="true" aria-controls="panel-about"
-                                tabindex="0" type="button" data-i18n="nav.about">About</button>
-                    </li>
-                    <li role="presentation">
-                        <button class="navbar-link" data-nav-link data-key="resume" role="tab"
-                                id="tab-resume" aria-selected="false" aria-controls="panel-resume"
-                                tabindex="-1" type="button" data-i18n="nav.resume">Resume</button>
-                    </li>
-                </ul>
-            </nav>
+    <!-- #HERO -->
+    <section class="hero wrap" id="top">
 
-            <div class="controls" role="group" aria-label="Site preferences">
-                <button class="ctrl-btn" data-theme-toggle type="button" aria-label="Switch theme">
-                    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        <figure class="portrait">
+            <img src="./assets/images/smyrlis.png" alt="Portrait of Michalis Smyrlis"
+                 width="1000" height="1500" loading="eager" fetchpriority="high">
+            <figcaption>
+                <a href="https://orcid.org/0000-0001-9527-516X" target="_blank" rel="noopener">ORCID 0000-0001-9527-516X</a>
+                <a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/" target="_blank" rel="noopener">LinkedIn</a>
+            </figcaption>
+        </figure>
+
+        <div class="hero-text">
+            <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Currently CTO at Sphynx</span></p>
+
+            <h1 class="display">Michalis <span>Smyrlis</span></h1>
+
+            <p class="lede" data-i18n="hero.lede">Building secure software, with one foot in research.</p>
+
+            <p class="kicker" data-i18n="hero.kicker">
+                CTO at Sphynx. Scientific Collaborator at the European University of Cyprus.
+                Contributor and technical coordinator on 30+ EU cybersecurity research projects.
+            </p>
+
+            <div class="actions">
+                <a href="./assets/cv/Michalis_Smyrlis_CV.pdf" download class="btn btn-solid">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
                     </svg>
-                    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
-                <button class="ctrl-btn ctrl-lang" data-lang-toggle type="button"
-                        aria-label="Switch language">
-                    <span class="ctrl-lang-label">EL</span>
+                    <span data-i18n="btn.download">Download CV</span>
+                </a>
+                <button class="btn btn-line" type="button" data-term-open hidden>
+                    <span class="glyph" aria-hidden="true">&gt;_</span>
+                    <span data-i18n="btn.terminal">Open terminal</span>
+                    <kbd aria-hidden="true">`</kbd>
                 </button>
             </div>
+
+            <dl class="facts">
+                <div>
+                    <dt data-i18n="stats.projects">EU research projects</dt>
+                    <dd>30+</dd>
+                </div>
+                <div>
+                    <dt data-i18n="stats.years">Years in cybersecurity</dt>
+                    <dd>10+</dd>
+                </div>
+                <div>
+                    <dt data-i18n="stats.phd">City, University of London</dt>
+                    <dd>PhD</dd>
+                </div>
+            </dl>
         </div>
 
+    </section>
 
-        <!-- #ABOUT -->
-        <article class="about active" data-page="about" id="panel-about"
-                 role="tabpanel" aria-labelledby="tab-about">
 
-            <header class="hero">
-                <p class="eyebrow eyebrow--dark" data-i18n="about.eyebrow">About</p>
-                <h2 class="hero-title" data-i18n-html="about.title">
-                    Hi — I help teams build <em>secure</em> software,<br>
-                    from research to production.
-                </h2>
-                <p class="hero-kicker" data-i18n="about.kicker">
-                    CTO at Sphynx. Scientific Collaborator at the European University of Cyprus.
-                    Contributor and technical coordinator on 30+ EU cybersecurity research projects.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-value">30+</span>
-                        <span class="stat-label" data-i18n="stats.projects">EU projects</span>
+    <!-- #RISK REGISTER -->
+    <section class="band" id="register" aria-labelledby="register-title">
+        <div class="wrap band-grid band-grid--stack">
+
+            <div class="band-head">
+                <h2 id="register-title" data-i18n="register.title">Risk register: working with me</h2>
+                <p data-i18n="register.intro">Five known risks of having me on your project, plotted by likelihood and impact. Pick one on the matrix.</p>
+            </div>
+
+            <div class="register">
+
+                <div class="matrix-col">
+                    <div class="matrix">
+                        <p class="matrix-ylabel" aria-hidden="true" data-i18n="axis.likelihood">Likelihood</p>
+                        <ol class="matrix-yticks" aria-hidden="true"><li>5</li><li>4</li><li>3</li><li>2</li><li>1</li></ol>
+
+                        <div class="matrix-grid" role="group" data-i18n-aria="matrix.label" aria-label="Risk matrix: likelihood against impact">
+                            <!-- likelihood 5 -->
+                            <div class="cell lvl-med"></div>
+                            <div class="cell lvl-high">
+                                <button class="pin" type="button" data-risk="r5" aria-pressed="false" aria-controls="risk-r5"><span>5</span></button>
+                            </div>
+                            <div class="cell lvl-crit is-active">
+                                <button class="pin" type="button" data-risk="r1" aria-pressed="true" aria-controls="risk-r1"><span>1</span></button>
+                            </div>
+                            <div class="cell lvl-crit"></div>
+                            <div class="cell lvl-crit"></div>
+                            <!-- likelihood 4 -->
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-med"></div>
+                            <div class="cell lvl-high">
+                                <button class="pin" type="button" data-risk="r3" aria-pressed="false" aria-controls="risk-r3"><span>3</span></button>
+                            </div>
+                            <div class="cell lvl-crit"></div>
+                            <div class="cell lvl-crit">
+                                <button class="pin" type="button" data-risk="r2" aria-pressed="false" aria-controls="risk-r2"><span>2</span></button>
+                            </div>
+                            <!-- likelihood 3 -->
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-med"></div>
+                            <div class="cell lvl-med"></div>
+                            <div class="cell lvl-high"></div>
+                            <div class="cell lvl-crit">
+                                <button class="pin" type="button" data-risk="r4" aria-pressed="false" aria-controls="risk-r4"><span>4</span></button>
+                            </div>
+                            <!-- likelihood 2 -->
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-med"></div>
+                            <div class="cell lvl-med"></div>
+                            <div class="cell lvl-high"></div>
+                            <!-- likelihood 1 -->
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-low"></div>
+                            <div class="cell lvl-med">
+                                <button class="swan" type="button" data-swan data-i18n-aria="swan.label"
+                                        aria-label="Likelihood 1, impact 5: nothing logged here"><span aria-hidden="true">?</span></button>
+                            </div>
+                        </div>
+
+                        <ol class="matrix-xticks" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
+                        <p class="matrix-xlabel" aria-hidden="true" data-i18n="axis.impact">Impact</p>
                     </div>
-                    <div class="stat">
-                        <span class="stat-value">10+</span>
-                        <span class="stat-label" data-i18n="stats.years">Years in cybersec</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">PhD</span>
-                        <span class="stat-label" data-i18n="stats.phd">City, University of London</span>
-                    </div>
+
+                    <ul class="legend">
+                        <li class="lvl-low" data-i18n="lvl.low">Low</li>
+                        <li class="lvl-med" data-i18n="lvl.med">Medium</li>
+                        <li class="lvl-high" data-i18n="lvl.high">High</li>
+                        <li class="lvl-crit" data-i18n="lvl.crit">Critical</li>
+                    </ul>
+
+                    <p class="swan-note" data-swan-note role="status" hidden>
+                        <span data-i18n="swan.found">Unlogged risk found: rare, severe, and nobody wrote it down.</span>
+                        <code data-swan-flag></code>
+                    </p>
                 </div>
-            </header>
 
-            <section class="about-text prose">
+                <div class="risks">
+
+                    <details class="risk lvl-crit" id="risk-r1" name="risk" data-risk="r1" open>
+                        <summary>
+                            <span class="risk-id">R-01</span>
+                            <span class="risk-title" data-i18n="risk.1.title">I'll ask to see your threat model</span>
+                            <span class="sev"><span data-i18n="lvl.crit">Critical</span> 15</span>
+                        </summary>
+                        <div class="risk-body">
+                            <h3 data-i18n="focus.1.title">Cyber risk assessment</h3>
+                            <p data-i18n-html="focus.1.text">
+                                My PhD introduced a hybrid approach to cyber risk evaluation. I
+                                keep extending it in practice — modelling threats, quantifying exposure,
+                                and turning risk into concrete engineering decisions.
+                            </p>
+                            <dl class="risk-meta">
+                                <div><dt data-i18n="axis.likelihood">Likelihood</dt><dd data-i18n="l.5">Almost certain</dd></div>
+                                <div><dt data-i18n="axis.impact">Impact</dt><dd data-i18n="i.3">Moderate</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+
+                    <details class="risk lvl-crit" id="risk-r2" name="risk" data-risk="r2">
+                        <summary>
+                            <span class="risk-id">R-02</span>
+                            <span class="risk-title" data-i18n="risk.2.title">Security gets designed in from day one</span>
+                            <span class="sev"><span data-i18n="lvl.crit">Critical</span> 20</span>
+                        </summary>
+                        <div class="risk-body">
+                            <h3 data-i18n="focus.2.title">Secure software architecture</h3>
+                            <p data-i18n-html="focus.2.text">
+                                At Sphynx I design systems security-first — defining architecture,
+                                enforcing security-by-design, and keeping the codebase scalable and
+                                maintainable.
+                            </p>
+                            <dl class="risk-meta">
+                                <div><dt data-i18n="axis.likelihood">Likelihood</dt><dd data-i18n="l.4">Likely</dd></div>
+                                <div><dt data-i18n="axis.impact">Impact</dt><dd data-i18n="i.5">Severe</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+
+                    <details class="risk lvl-high" id="risk-r3" name="risk" data-risk="r3">
+                        <summary>
+                            <span class="risk-id">R-03</span>
+                            <span class="risk-title" data-i18n="risk.3.title">Your thesis draft comes back covered in comments</span>
+                            <span class="sev"><span data-i18n="lvl.high">High</span> 12</span>
+                        </summary>
+                        <div class="risk-body">
+                            <h3 data-i18n="focus.3.title">Teaching &amp; thesis supervision</h3>
+                            <p data-i18n-html="focus.3.text">
+                                I teach cybersecurity courses at MSc level and supervise Master's theses
+                                at the European University of Cyprus.
+                            </p>
+                            <dl class="risk-meta">
+                                <div><dt data-i18n="axis.likelihood">Likelihood</dt><dd data-i18n="l.4">Likely</dd></div>
+                                <div><dt data-i18n="axis.impact">Impact</dt><dd data-i18n="i.3">Moderate</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+
+                    <details class="risk lvl-crit" id="risk-r4" name="risk" data-risk="r4">
+                        <summary>
+                            <span class="risk-id">R-04</span>
+                            <span class="risk-title" data-i18n="risk.4.title">A research prototype ends up in production</span>
+                            <span class="sev"><span data-i18n="lvl.crit">Critical</span> 15</span>
+                        </summary>
+                        <div class="risk-body">
+                            <h3 data-i18n="focus.4.title">EU research &amp; innovation</h3>
+                            <p data-i18n-html="focus.4.text">
+                                I've contributed to <strong>30+ EU-funded cybersecurity projects</strong>,
+                                many as technical coordinator — translating research outputs into
+                                production-ready systems.
+                            </p>
+                            <dl class="risk-meta">
+                                <div><dt data-i18n="axis.likelihood">Likelihood</dt><dd data-i18n="l.3">Possible</dd></div>
+                                <div><dt data-i18n="axis.impact">Impact</dt><dd data-i18n="i.5">Severe</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+
+                    <details class="risk lvl-high" id="risk-r5" name="risk" data-risk="r5">
+                        <summary>
+                            <span class="risk-id">R-05</span>
+                            <span class="risk-title" data-i18n="risk.5.title">Your pull request gets a real review</span>
+                            <span class="sev"><span data-i18n="lvl.high">High</span> 10</span>
+                        </summary>
+                        <div class="risk-body">
+                            <h3 data-i18n="focus.5.title">Engineering leadership</h3>
+                            <p data-i18n-html="focus.5.text">
+                                As CTO I set the engineering standards, recruit and mentor engineers,
+                                and still review code.
+                            </p>
+                            <dl class="risk-meta">
+                                <div><dt data-i18n="axis.likelihood">Likelihood</dt><dd data-i18n="l.5">Almost certain</dd></div>
+                                <div><dt data-i18n="axis.impact">Impact</dt><dd data-i18n="i.2">Minor</dd></div>
+                            </dl>
+                        </div>
+                    </details>
+
+                    <p class="treatment" data-i18n="register.treatment">Treatment plan for all five: accept the risk.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- #ABOUT -->
+    <section class="band" id="about" aria-labelledby="about-title">
+        <div class="wrap band-grid">
+
+            <div class="band-head">
+                <h2 id="about-title" data-i18n="about.title">About</h2>
+            </div>
+
+            <div class="prose">
                 <p data-i18n-html="about.p1">
                     I'm a cybersecurity researcher and software engineer. I hold a BSc from the
                     <strong>University of Crete</strong> and a PhD from <strong>City, University of
@@ -224,260 +367,238 @@
                     of Cyprus, where I teach and supervise postgraduate research in the MSc
                     Cybersecurity programme.
                 </p>
-            </section>
+            </div>
 
-            <section class="service">
+        </div>
+    </section>
 
-                <div class="section-heading">
-                    <p class="eyebrow eyebrow--dark" data-i18n="focus.eyebrow">Focus areas</p>
-                    <h3 class="h3 service-title" data-i18n="focus.title">What I do</h3>
-                </div>
 
-                <ul class="service-list bento">
+    <!-- #CAREER -->
+    <section class="band" id="career" aria-labelledby="career-title">
+        <span id="resume"></span>
+        <div class="wrap band-grid">
 
-                    <li class="service-item bento-item bento-item--wide">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
-                                <path d="M12 8v4"/>
-                                <path d="M12 16h.01"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.1.title">Cyber risk assessment</h4>
-                            <p class="service-item-text" data-i18n-html="focus.1.text">
-                                My PhD introduced a <em>hybrid</em> approach to cyber risk evaluation. I
-                                keep extending it in practice — modelling threats, quantifying exposure,
-                                and turning risk into concrete engineering decisions.
+            <div class="band-head">
+                <h2 id="career-title" data-i18n="career.title">Career</h2>
+                <p>
+                    <a href="./assets/cv/Michalis_Smyrlis_CV.pdf" download data-i18n="career.cv">Download CV (PDF)</a>
+                </p>
+            </div>
+
+            <div class="career">
+
+                <h3 class="log-title" data-i18n="career.exp">Experience</h3>
+                <ol class="log">
+
+                    <li class="entry is-current">
+                        <p class="entry-date">Jul 2025 – Present</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.1.title">Chief Technology Officer</h4>
+                            <p class="entry-org">Sphynx</p>
+                            <p class="entry-text" data-i18n-html="exp.1.text">
+                                I lead Sphynx's technical direction — secure software architecture,
+                                engineering standards, and product delivery. I recruit and mentor engineers,
+                                run code reviews, and serve as technical lead across multiple EU-funded
+                                cybersecurity R&amp;I projects.
                             </p>
                         </div>
                     </li>
 
-                    <li class="service-item bento-item">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
-                                <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/>
-                                <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.2.title">Secure software architecture</h4>
-                            <p class="service-item-text" data-i18n-html="focus.2.text">
-                                At Sphynx I design systems security-first — defining architecture,
-                                enforcing security-by-design, and keeping the codebase scalable and
-                                maintainable.
+                    <li class="entry is-current">
+                        <p class="entry-date">Oct 2023 – Present</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.3.title">Scientific Collaborator</h4>
+                            <p class="entry-org" data-i18n="exp.3.company">European University Cyprus</p>
+                            <p class="entry-text" data-i18n-html="exp.3.text">
+                                Instructor for cybersecurity courses and supervisor for MSc theses.
                             </p>
                         </div>
                     </li>
 
-                    <li class="service-item bento-item">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
-                                <path d="M22 10v6"/>
-                                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.3.title">Teaching &amp; thesis supervision</h4>
-                            <p class="service-item-text" data-i18n-html="focus.3.text">
-                                I teach cybersecurity courses at MSc level and supervise Master's theses
-                                at the European University of Cyprus.
+                    <li class="entry">
+                        <p class="entry-date">Apr 2021 – Jun 2025</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.2.title">Chief Software Engineer</h4>
+                            <p class="entry-org">Sphynx</p>
+                            <p class="entry-text" data-i18n-html="exp.2.text">
+                                Owned software architecture and delivery for Sphynx's products. Set
+                                development methodologies and coding standards, recruited and mentored
+                                engineers, and led multiple EU-funded projects.
                             </p>
                         </div>
                     </li>
 
-                    <li class="service-item bento-item bento-item--wide">
-                        <div class="service-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"/>
-                                <path d="M12 2a14.5 14.5 0 0 0 0 20"/>
-                                <path d="M12 2a14.5 14.5 0 0 1 0 20"/>
-                                <path d="M2 12h20"/>
-                            </svg>
-                        </div>
-                        <div class="service-content-box">
-                            <h4 class="h4 service-item-title" data-i18n="focus.4.title">EU research &amp; innovation</h4>
-                            <p class="service-item-text" data-i18n-html="focus.4.text">
-                                I've contributed to <strong>30+ EU-funded cybersecurity projects</strong>,
-                                many as technical coordinator — translating research outputs into
-                                production-ready systems.
+                    <li class="entry">
+                        <p class="entry-date">2019 – Apr 2021</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.4.title">Senior Software Engineer</h4>
+                            <p class="entry-org">Sphynx Technology Solutions AG</p>
+                            <p class="entry-text" data-i18n-html="exp.4.text">
+                                Designed and built scalable software architectures for complex systems.
+                                Worked with cross-functional teams on requirements, specs, and debugging.
                             </p>
                         </div>
                     </li>
 
-                </ul>
-            </section>
-
-        </article>
-
-
-        <!-- #RESUME -->
-        <article class="resume" data-page="resume" id="panel-resume"
-                 role="tabpanel" aria-labelledby="tab-resume" hidden>
-
-            <header class="hero">
-                <p class="eyebrow eyebrow--dark" data-i18n="resume.eyebrow">Resume</p>
-                <h2 class="hero-title" data-i18n-html="resume.title">
-                    A career in cybersecurity —<br>
-                    research, engineering, and teaching.
-                </h2>
-                <div class="cv-download">
-                    <a href="./assets/cv/Michalis_Smyrlis_CV.pdf" download class="btn btn-primary">
-                        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                             stroke-linejoin="round" aria-hidden="true">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        <span data-i18n="btn.download">Download CV</span>
-                    </a>
-                    <a href="mailto:smyrlis@sphynx.ch" class="btn btn-ghost">
-                        <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-                        <span data-i18n="btn.contact">Get in touch</span>
-                    </a>
-                </div>
-            </header>
-
-            <section class="timeline">
-
-                <div class="section-heading">
-                    <p class="eyebrow eyebrow--dark" data-i18n="edu.eyebrow">01 — Education</p>
-                </div>
-
-                <ol class="timeline-list">
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2017 — 2023</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="edu.1.title">PhD, Cybersecurity</h4>
-                        <p class="timeline-company" data-i18n="edu.1.company">City, University of London</p>
-                        <p class="timeline-text" data-i18n-html="edu.1.text">
-                            Thesis: <em>A hybrid approach to cyber risk evaluation.</em>
-                            Supervised by Prof. George Spanoudakis and Dr. Christos Kloukinas.
-                        </p>
-                        <p class="timeline-link">
-                            <a href="https://openaccess.city.ac.uk/id/eprint/31479/" target="_blank"
-                               rel="noopener" data-i18n="edu.1.link">Read the thesis →</a>
-                        </p>
+                    <li class="entry">
+                        <p class="entry-date">2016 – 2019</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.5.title">Software Engineer</h4>
+                            <p class="entry-org">Empelor GmbH</p>
+                            <p class="entry-text" data-i18n-html="exp.5.text">
+                                R&amp;D for the EVOTION H2020 project.
+                            </p>
+                        </div>
                     </li>
 
-                    <li class="timeline-item">
-                        <span class="timeline-date">2012 — 2016</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="edu.2.title">BSc, Computer Science</h4>
-                        <p class="timeline-company" data-i18n="edu.2.company">University of Crete</p>
-                        <p class="timeline-text" data-i18n-html="edu.2.text">
-                            Thesis: <em>Evaluation and extension of question-answering systems over medical texts.</em>
-                        </p>
+                    <li class="entry">
+                        <p class="entry-date">2018 – 2019</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.6.title">Graduate Teaching Assistant</h4>
+                            <p class="entry-org">City, University of London</p>
+                            <p class="entry-text" data-i18n-html="exp.6.text">
+                                Taught <em>Security Audit and Certification</em> and
+                                <em>Systems Architecture</em>.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="entry">
+                        <p class="entry-date">2016 – 2019</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.7.title">Research Assistant</h4>
+                            <p class="entry-org">City, University of London</p>
+                            <p class="entry-text" data-i18n-html="exp.7.text">
+                                Centre for Adaptive Computing Systems (CeNACS). R&amp;D on EU-funded
+                                projects including TOREADOR and CyberSURE.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="entry">
+                        <p class="entry-date">May 2016 – Oct 2016</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="exp.8.title">Graduate Software Engineer</h4>
+                            <p class="entry-org" data-i18n="exp.8.company">University General Hospital of Heraklion (PAGNI)</p>
+                            <p class="entry-text" data-i18n-html="exp.8.text">
+                                Designed and built the official Android app for PAGNI.
+                            </p>
+                        </div>
                     </li>
 
                 </ol>
 
-            </section>
+                <h3 class="log-title" data-i18n="career.edu">Education</h3>
+                <ol class="log">
 
-            <section class="timeline">
-
-                <div class="section-heading">
-                    <p class="eyebrow eyebrow--dark" data-i18n="exp.eyebrow">02 — Experience</p>
-                </div>
-
-                <ol class="timeline-list">
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">Jul 2025 — Present</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.1.title">Chief Technology Officer</h4>
-                        <p class="timeline-company">Sphynx</p>
-                        <p class="timeline-text" data-i18n-html="exp.1.text">
-                            I lead Sphynx's technical direction — secure software architecture,
-                            engineering standards, and product delivery. I recruit and mentor engineers,
-                            run code reviews, and serve as technical lead across multiple EU-funded
-                            cybersecurity R&amp;I projects.
-                        </p>
+                    <li class="entry">
+                        <p class="entry-date">2017 – 2023</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="edu.1.title">PhD, Cybersecurity</h4>
+                            <p class="entry-org" data-i18n="edu.1.company">City, University of London</p>
+                            <p class="entry-text" data-i18n-html="edu.1.text">
+                                Thesis: <em>A hybrid approach to cyber risk evaluation.</em>
+                                Supervised by Prof. George Spanoudakis and Dr. Christos Kloukinas.
+                            </p>
+                            <p class="entry-text">
+                                <a href="https://openaccess.city.ac.uk/id/eprint/31479/" target="_blank"
+                                   rel="noopener" data-i18n="edu.1.link">Read the thesis</a>
+                            </p>
+                        </div>
                     </li>
 
-                    <li class="timeline-item">
-                        <span class="timeline-date">Apr 2021 — Jun 2025</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.2.title">Chief Software Engineer</h4>
-                        <p class="timeline-company">Sphynx</p>
-                        <p class="timeline-text" data-i18n-html="exp.2.text">
-                            Owned software architecture and delivery for Sphynx's products. Set
-                            development methodologies and coding standards, recruited and mentored
-                            engineers, and led multiple EU-funded projects.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">Oct 2023 — Present</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.3.title">Scientific Collaborator</h4>
-                        <p class="timeline-company" data-i18n="exp.3.company">European University Cyprus</p>
-                        <p class="timeline-text" data-i18n-html="exp.3.text">
-                            Instructor for cybersecurity courses and supervisor for MSc theses.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2019 — Apr 2021</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.4.title">Senior Software Engineer</h4>
-                        <p class="timeline-company">Sphynx Technology Solutions AG</p>
-                        <p class="timeline-text" data-i18n-html="exp.4.text">
-                            Designed and built scalable software architectures for complex systems.
-                            Worked with cross-functional teams on requirements, specs, and debugging.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2016 — 2019</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.5.title">Software Engineer</h4>
-                        <p class="timeline-company">Empelor GmbH</p>
-                        <p class="timeline-text" data-i18n-html="exp.5.text">
-                            R&amp;D for the EVOTION H2020 project.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2018 — 2019</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.6.title">Graduate Teaching Assistant</h4>
-                        <p class="timeline-company">City, University of London</p>
-                        <p class="timeline-text" data-i18n-html="exp.6.text">
-                            Taught <em>Security Audit and Certification</em> and
-                            <em>Systems Architecture</em>.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">2016 — 2019</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.7.title">Research Assistant</h4>
-                        <p class="timeline-company">City, University of London</p>
-                        <p class="timeline-text" data-i18n-html="exp.7.text">
-                            Centre for Adaptive Computing Systems (CeNACS). R&amp;D on EU-funded
-                            projects including TOREADOR and CyberSURE.
-                        </p>
-                    </li>
-
-                    <li class="timeline-item">
-                        <span class="timeline-date">May 2016 — Oct 2016</span>
-                        <h4 class="h4 timeline-item-title" data-i18n="exp.8.title">Graduate Software Engineer</h4>
-                        <p class="timeline-company" data-i18n="exp.8.company">University General Hospital of Heraklion (PAGNI)</p>
-                        <p class="timeline-text" data-i18n-html="exp.8.text">
-                            Designed and built the official Android app for PAGNI.
-                        </p>
+                    <li class="entry">
+                        <p class="entry-date">2012 – 2016</p>
+                        <div class="entry-body">
+                            <h4 data-i18n="edu.2.title">BSc, Computer Science</h4>
+                            <p class="entry-org" data-i18n="edu.2.company">University of Crete</p>
+                            <p class="entry-text" data-i18n-html="edu.2.text">
+                                Thesis: <em>Evaluation and extension of question-answering systems over medical texts.</em>
+                            </p>
+                        </div>
                     </li>
 
                 </ol>
 
-            </section>
+            </div>
 
-        </article>
+        </div>
+    </section>
 
-    </div>
+
+    <!-- #CONTACT -->
+    <section class="band" id="contact" aria-labelledby="contact-title">
+        <div class="wrap band-grid">
+
+            <div class="band-head">
+                <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+                <p data-i18n="contact.intro">Email is the fastest way to reach me.</p>
+            </div>
+
+            <div class="file">
+                <p class="file-name" aria-hidden="true">contact.txt</p>
+                <dl>
+                    <div>
+                        <dt data-i18n="contact.work">Work email</dt>
+                        <dd><a href="mailto:smyrlis@sphynx.ch">smyrlis@sphynx.ch</a></dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="contact.personal">Personal email</dt>
+                        <dd><a href="mailto:smyrlis@outlook.com">smyrlis@outlook.com</a></dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="contact.employment">Employer</dt>
+                        <dd><a href="https://www.sphynx.ch" target="_blank" rel="noopener">sphynx.ch</a></dd>
+                    </div>
+                    <div>
+                        <dt>LinkedIn</dt>
+                        <dd><a href="https://www.linkedin.com/in/michalis-smyrlis-868672129/" target="_blank"
+                               rel="noopener">linkedin.com/in/michalis-smyrlis-868672129</a></dd>
+                    </div>
+                    <div>
+                        <dt>ORCID</dt>
+                        <dd><a href="https://orcid.org/0000-0001-9527-516X" target="_blank"
+                               rel="noopener">0000-0001-9527-516X</a></dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="contact.langs">Languages</dt>
+                        <dd data-i18n="contact.langs.value">English, Greek</dd>
+                    </div>
+                </dl>
+            </div>
+
+        </div>
+    </section>
 
 </main>
 
 
+<footer class="foot">
+    <div class="wrap foot-in">
+        <p data-i18n="footer.hunt">Five flags are hidden on this site. Open the terminal and type flags to start.</p>
+        <p class="foot-code">ZmxhZ3tiYXNlNjRfaXNfbm90X2VuY3J5cHRpb259</p>
+        <p class="foot-copy">© 2026 Michalis Smyrlis</p>
+    </div>
+</footer>
+
+
+<!-- #TERMINAL -->
+<dialog class="term" id="terminal" aria-label="Terminal">
+    <div class="term-head">
+        <p class="term-title" data-term-title>guest@smyrlis: ~</p>
+        <button class="term-close" type="button" data-term-close aria-label="Close terminal">close</button>
+    </div>
+    <div class="term-out" data-term-out role="log" aria-live="polite" tabindex="0"></div>
+    <form class="term-form" autocomplete="off">
+        <label class="term-prompt" for="term-input" data-term-prompt>guest@smyrlis:~$</label>
+        <input id="term-input" type="text" inputmode="text" autocapitalize="off" autocorrect="off"
+               spellcheck="false" aria-label="Command">
+    </form>
+</dialog>
+
+
 <script src="./assets/js/script.js" defer></script>
-<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="./assets/js/terminal.js" defer></script>
 
 </body>
 
